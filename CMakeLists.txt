@@ -8,14 +8,25 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 
 include(CTest)
 
+# Core database library
+add_library(europadb_core
+    src/types/value.cpp
+)
+
+target_include_directories(europadb_core PUBLIC
+    ${PROJECT_SOURCE_DIR}/include
+)
+
+# Database executable
 add_executable(europadb
     src/main.cpp
 )
 
-target_include_directories(europadb PRIVATE
-    ${PROJECT_SOURCE_DIR}/include
+target_link_libraries(europadb PRIVATE
+    europadb_core
 )
 
+# Testing
 if(BUILD_TESTING)
     include(FetchContent)
 
@@ -28,10 +39,11 @@ if(BUILD_TESTING)
     FetchContent_MakeAvailable(googletest)
 
     add_executable(europadb_tests
-        tests/test_main.cpp
+        tests/unit/types/value_test.cpp
     )
 
     target_link_libraries(europadb_tests PRIVATE
+        europadb_core
         GTest::gtest_main
     )
 
