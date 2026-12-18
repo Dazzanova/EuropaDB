@@ -11,6 +11,9 @@ include(CTest)
 # Core database library
 add_library(europadb_core
     src/types/value.cpp
+    src/types/column.cpp
+    src/types/row.cpp
+    src/types/schema.cpp
 )
 
 target_include_directories(europadb_core PUBLIC
@@ -40,6 +43,9 @@ if(BUILD_TESTING)
 
     add_executable(europadb_tests
         tests/unit/types/value_test.cpp
+        tests/unit/types/column_test.cpp
+        tests/unit/types/row_test.cpp
+        tests/unit/types/schema_test.cpp
     )
 
     target_link_libraries(europadb_tests PRIVATE

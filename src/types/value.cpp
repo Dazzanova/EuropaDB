@@ -6,9 +6,7 @@ namespace db {
 
 Value::Value() : data_(std::monostate{}) {}
 
-Value::Value(int value) : data_(static_cast<std::int64_t>(value)) {}
-
-Value::Value(std::int64_t value) : data_(value) {}
+Value::Value(int value) : data_(value) {}
 
 Value::Value(double value) : data_(value) {}
 
@@ -31,8 +29,8 @@ bool Value::isNull() const {
     return std::holds_alternative<std::monostate>(data_);
 }
 
-std::int64_t Value::asInteger() const {
-    return std::get<std::int64_t>(data_);
+int Value::asInteger() const {
+    return std::get<int>(data_);
 }
 
 double Value::asDouble() const {

@@ -2,7 +2,6 @@
 
 #include "db/types/data_type.h"
 
-#include <cstdint>
 #include <string>
 #include <variant>
 
@@ -17,7 +16,7 @@ public:
     //  
     using Storage = std::variant<
         std::monostate,
-        std::int64_t,
+        int,
         double,
         bool,
         std::string
@@ -25,7 +24,6 @@ public:
 
     Value();
     explicit Value(int value);
-    explicit Value(std::int64_t value);
     explicit Value(double value);
     explicit Value(bool value);
     explicit Value(std::string value);
@@ -33,7 +31,7 @@ public:
     DataType type() const;
     bool isNull() const;
 
-    std::int64_t asInteger() const;
+    int asInteger() const;
     double asDouble() const;
     bool asBoolean() const;
     const std::string& asText() const;
