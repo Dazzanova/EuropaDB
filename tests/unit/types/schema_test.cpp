@@ -69,3 +69,17 @@ TEST(SchemaTest, ThrowsForInvalidColumnIndex) {
 
     EXPECT_THROW(schema.at(1), std::out_of_range);
 }
+
+TEST(SchemaTest, RejectsEmptyColumnList) {
+    EXPECT_THROW(Schema(std::vector<Column>{}), std::invalid_argument);
+}
+
+TEST(SchemaTest, RejectsDuplicateColumnNames) {
+    EXPECT_THROW(
+        Schema(std::vector<Column>{
+            Column("id", DataType::INTEGER),
+            Column("id", DataType::TEXT)
+        }),
+        std::invalid_argument
+    );
+}
